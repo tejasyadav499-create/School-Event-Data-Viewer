@@ -1,0 +1,125 @@
+
+<html>
+
+<head>
+    
+    <title>School Event Data Viewer</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f3f4f8;
+            color: #1f2937;
+        }
+
+        h1,
+        h3 {
+            color: #312e81;
+        }
+
+        .card {
+            border-color: #c7d2fe;
+        }
+
+        .box {
+            background-color: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            font-family: Consolas, monospace;
+            font-size: 0.95rem;
+            word-wrap: break-word;
+        }
+
+        #status {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        #jsonOutput {
+            color: #7c2d12;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-4">
+        <h1 class="mb-1">School Event Data Viewer</h1>
+        <p class="text-muted mb-4">Load event data</p>
+
+        <button class="btn btn-primary mb-4" onclick="showSchoolEvent()">Load Event Details</button>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Loading Status</h3>
+                <div id="status" class="box p-3 rounded">Waiting to load event data...</div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">Event Details</h3>
+                <div id="eventDetails" class="box p-3 rounded">No event details loaded yet.</div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="card-title">JSON Text Output</h3>
+                <div id="jsonOutput" class="box p-3 rounded">JSON text will appear here.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLoadingMessage(message) {
+            document.getElementById("status").textContent = message;
+        }
+
+        function fetchSchoolEventData(callback) {
+            callback("Loading school event data... Please wait.");
+
+            return new Promise(function (resolve) {
+                setTimeout(function () {
+                    let schoolEvent = {
+                        eventName: "Annual Science Fair",
+                        date: "25 August 2026",
+                        time: "10:00 AM",
+                        venue: "School Auditorium",
+                        coordinator: "Ms. Priya",
+                        participants: 120,
+                        isRegistrationOpen: true
+                    };
+
+                    resolve(schoolEvent);
+                }, 2000);
+            });
+        }
+
+        async function showSchoolEvent() {
+            let eventData = await fetchSchoolEventData(showLoadingMessage);
+
+            document.getElementById("status").textContent = "Event data loaded successfully!";
+
+            let jsonText = JSON.stringify(eventData);
+            let parsedEvent = JSON.parse(jsonText);
+
+            let eventMessage = "";
+            eventMessage = eventMessage + "Event Name: " + parsedEvent.eventName + "<br>";
+            eventMessage = eventMessage + "Date: " + parsedEvent.date + "<br>";
+            eventMessage = eventMessage + "Time: " + parsedEvent.time + "<br>";
+            eventMessage = eventMessage + "Venue: " + parsedEvent.venue + "<br>";
+            eventMessage = eventMessage + "Coordinator: " + parsedEvent.coordinator + "<br>";
+            eventMessage = eventMessage + "Participants: " + parsedEvent.participants + "<br>";
+
+            if (parsedEvent.isRegistrationOpen === true) {
+                eventMessage = eventMessage + "Registration Status: Open";
+            } else {
+                eventMessage = eventMessage + "Registration Status: Closed";
+            }
+
+            document.getElementById("eventDetails").innerHTML = eventMessage;
+            document.getElementById("jsonOutput").textContent = jsonText;
+        }
+    </script>
+</body>
+
+</html>
